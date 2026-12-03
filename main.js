@@ -1,4 +1,4 @@
-/* One Energy North West — quote dialog, savings calculator, tabs and small interactions. No dependencies. */
+/* C23 Solar — quote dialog, savings calculator, tabs and small interactions. No dependencies. */
 (() => {
   const ROOT = (document.currentScript && document.currentScript.dataset.root) || '';
   const reduceMotion = matchMedia('(prefers-reduced-motion: reduce)').matches;
@@ -159,8 +159,8 @@
     next.textContent = 'Sending…';
     status.textContent = '';
     try {
-      // One send per inbox: the main key and, when set, a copy key
-      // (rob@oneenergyprojects.com, where the leads app imports from). Either getting through counts.
+      // One send per inbox: the main key (rob@c23solar.co.uk) and, when set, a copy key
+      // (rob@oneenergyprojects.com, where C23 Leads imports from). Either getting through counts.
       const send = async (key) => {
         const res = await fetch(form.dataset.endpoint, {
           method: 'POST',
@@ -168,7 +168,7 @@
           body: JSON.stringify({
             access_key: key,
             subject,
-            from_name: 'One Energy North West website',
+            from_name: 'C23 Solar website',
             replyto: v.email,
             botcheck: Boolean(v.botcheck),
             ...fields,
@@ -187,7 +187,7 @@
       }
       // Test mode (add ?test to the page address): show what Web3Forms said for each inbox.
       if (/[?&]test\b/.test(location.search)) {
-        const names = ['Main inbox', 'OEP inbox'];
+        const names = ['C23 inbox', 'OEP inbox'];
         $('quote-done').querySelector('p').textContent = results.map((r, i) => `${names[i] || 'Inbox ' + (i + 1)}: ${r.ok ? 'accepted' : 'refused: ' + r.why}`).join(' · ');
       }
       if (!results.some((r) => r.ok)) throw new Error(results[0].why);
@@ -195,7 +195,7 @@
       $('quote-done').hidden = false;
       $('quote-done-close').focus();
     } catch (err) {
-      status.innerHTML = 'Sorry, that didn’t send. Please call <a href="tel:+441617032201">0161 703 2201</a> or <a href="#" id="quote-mail">email your details</a> instead.';
+      status.innerHTML = 'Sorry, that didn’t send. Please call <a href="tel:+447525743786">07525 743786</a> or <a href="#" id="quote-mail">email your details</a> instead.';
       const link = $('quote-mail');
       if (link) link.addEventListener('click', (e) => { e.preventDefault(); mailtoFallback(subject, body); });
     } finally {

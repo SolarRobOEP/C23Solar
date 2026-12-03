@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Build the local-area pages, sitemap, 404 page and structured data for the One Energy North West site.
+"""Build the local-area pages, sitemap, 404 page and structured data for c23solar.co.uk.
 
 index.html is the master copy: its header, footer, mobile bar and quote form are
 copied into every generated page, so edit them there and re-run:
@@ -17,10 +17,9 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
 SITE = "https://www.c23solar.co.uk"
-PHONE = "0161 703 2201"
-PHONE_INTL = "+441617032201"
-EMAIL = "nwoffice@oneenergyprojects.com"
-BRAND = "One Energy North West"
+PHONE = "07525 743786"
+PHONE_INTL = "+447525743786"
+EMAIL = "rob@c23solar.co.uk"
 TODAY = date.today().isoformat()
 
 # Each area: what makes solar there different, in plain words. Keep claims to things
@@ -185,18 +184,16 @@ def business_schema():
     return {
         "@type": ["LocalBusiness", "HomeAndConstructionBusiness"],
         "@id": f"{SITE}/#business",
-        "name": BRAND,
-        "legalName": "One Energy Projects Ltd",
-        "slogan": "The heart of North West homes, powered by solar",
-        "parentOrganization": {"@type": "Organization", "name": "One Energy Organisation"},
-        "openingHours": "Mo-Fr 09:00-17:00",
+        "name": "C23 Solar",
+        "legalName": "C23 Solar Limited",
+        "slogan": "Be part of the future",
         "description": "Solar panel and battery storage installation for homes and businesses across Merseyside, Cheshire, Greater Manchester and North Wales.",
         "url": f"{SITE}/",
         "logo": f"{SITE}/assets/icons/icon-512.png",
         "image": f"{SITE}/assets/og-image.jpg",
         "telephone": PHONE_INTL,
         "email": EMAIL,
-        "address": {"@type": "PostalAddress", "addressLocality": "Stretford", "addressRegion": "Greater Manchester", "postalCode": "M32 0JT", "addressCountry": "GB"},
+        "address": {"@type": "PostalAddress", "addressLocality": "Liverpool", "addressRegion": "Merseyside", "addressCountry": "GB"},
         "areaServed": area_served,
         "knowsAbout": ["Solar panel installation", "Solar battery storage", "Solar PV", "EV charger installation", "Commercial solar"],
         "hasOfferCatalog": {
@@ -229,7 +226,7 @@ def area_page(a, shared):
     url = f"{SITE}/solar-panels-{slug}/"
     towns = town_list(a["towns"])
     photo, alt, w, h = a["photo"]
-    title = f"Solar Panels {name} | Solar &amp; Battery Installers | One Energy NW"
+    title = f"Solar Panels {name} | Solar &amp; Battery Installers | C23 Solar"
     desc = f"Solar panels and battery storage in {name}, including {', '.join(a['towns'][:3])}. Free survey and a fixed, itemised quote. Call {PHONE}."
     others = "".join(
         f'<a class="area" href="../solar-panels-{o["slug"]}/"><b>{esc(o["name"])}</b><span>{esc(", ".join(o["towns"][:3]))}</span></a>'
@@ -270,10 +267,10 @@ def area_page(a, shared):
   <meta name="robots" content="index, follow, max-image-preview:large">
   <meta name="theme-color" content="#181818">
   <meta property="og:type" content="website">
-  <meta property="og:site_name" content="{BRAND}">
+  <meta property="og:site_name" content="C23 Solar">
   <meta property="og:locale" content="en_GB">
   <meta property="og:url" content="{url}">
-  <meta property="og:title" content="Solar Panels &amp; Battery Storage in {esc(name)} | {BRAND}">
+  <meta property="og:title" content="Solar Panels &amp; Battery Storage in {esc(name)} | C23 Solar">
   <meta property="og:description" content="{esc(desc)}">
   <meta property="og:image" content="{SITE}/assets/og-image.jpg">
   <meta property="og:image:width" content="1200">
@@ -376,7 +373,7 @@ def area_page(a, shared):
     <section class="cta" id="contact">
       <div class="cta__ring" aria-hidden="true"></div>
       <div class="wrap cta__inner reveal">
-        <p class="tag">Mon to Fri, 9am to 5pm</p>
+        <p class="tag">Be part of the future</p>
         <h2>Get your <span>free</span> solar quote in {esc(name)}.</h2>
         <p>Call <a href="tel:{PHONE_INTL}">{PHONE}</a> or email <a href="mailto:{EMAIL}">{EMAIL}</a></p>
         <a class="btn btn--big" href="mailto:{EMAIL}" data-quote>Get My Free Quote</a>
@@ -402,7 +399,7 @@ def not_found_page(shared):
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Page not found | One Energy North West</title>
+  <title>Page not found | C23 Solar</title>
   <meta name="robots" content="noindex">
   <link rel="icon" type="image/svg+xml" href="/assets/favicon.svg">
   <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -440,8 +437,8 @@ def privacy_page(shared):
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Privacy Notice | One Energy North West</title>
-  <meta name="description" content="How One Energy North West collects, uses and protects your personal information when you ask for a quote or become a customer.">
+  <title>Privacy Notice | C23 Solar</title>
+  <meta name="description" content="How C23 Solar collects, uses and protects your personal information when you ask for a quote or become a customer.">
   <link rel="canonical" href="{SITE}/privacy/">
   <meta name="theme-color" content="#181818">
   <link rel="icon" type="image/svg+xml" href="../assets/favicon.svg">
@@ -464,10 +461,10 @@ def privacy_page(shared):
         <p class="tag">Privacy</p>
         <h1 style="font-size:clamp(2.2rem,5vw,3.4rem)">Privacy notice</h1>
         <p class="legal__updated">Last updated {PRIVACY_UPDATED}</p>
-        <p>This notice explains what personal information One Energy North West collects when you contact us or ask for a quote, what we do with it, and your rights. We keep it short and plain.</p>
+        <p>This notice explains what personal information C23 Solar collects when you contact us or ask for a quote, what we do with it, and your rights. We keep it short and plain.</p>
 
         <h2>Who we are</h2>
-        <p>One Energy Projects Ltd (company number 12532963), trading as One Energy North West (“we”), based in Stretford, M32 0JT, is responsible for your personal information. You can contact us about anything in this notice by emailing <a href="mailto:{EMAIL}">{EMAIL}</a> or calling <a href="tel:{PHONE_INTL}">{PHONE}</a>.</p>
+        <p>C23 Solar Limited (“C23 Solar”, “we”) is responsible for your personal information. You can contact us about anything in this notice by emailing <a href="mailto:{EMAIL}">{EMAIL}</a> or calling <a href="tel:{PHONE_INTL}">{PHONE}</a>.</p>
 
         <h2>What we collect</h2>
         <ul>
@@ -555,7 +552,7 @@ def main():
     page = replace_block(page, "FOOTAREAS", footer_areas(""))
     page = replace_block(page, "SCHEMA", schema_tag([
         business_schema(),
-        {"@type": "WebSite", "@id": f"{SITE}/#website", "url": f"{SITE}/", "name": BRAND, "inLanguage": "en-GB", "publisher": {"@id": f"{SITE}/#business"}},
+        {"@type": "WebSite", "@id": f"{SITE}/#website", "url": f"{SITE}/", "name": "C23 Solar", "inLanguage": "en-GB", "publisher": {"@id": f"{SITE}/#business"}},
         faq_schema(page),
     ]))
     index_path.write_text(page)
