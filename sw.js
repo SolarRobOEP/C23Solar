@@ -1,16 +1,17 @@
-/* C23 Solar — offline support for the installed app.
+/* One Energy North West — offline support for the installed app.
  * Pages are fetched fresh when online and fall back to the cached copy offline;
  * scripts and styles likewise come fresh when online; images are served from the cache first.
  * Bump VERSION whenever any of the files below change so visitors get the update. */
-const VERSION = 'c23-v10';
+const VERSION = 'oenw-v11';
 const SHELL = [
   './',
   './index.html',
   './styles.css',
   './main.js',
   './manifest.webmanifest',
-  './assets/c23-solar-logo.svg',
-  './assets/c23-solar-lockup.svg',
+  './assets/oenw-mark.svg',
+  './assets/oenw-logo-light.png',
+  './assets/oenw-logo-dark.png',
   './assets/favicon.svg',
   './assets/icons/icon-192.png',
   './assets/icons/icon-512.png',
