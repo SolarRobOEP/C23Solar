@@ -1,14 +1,14 @@
 {
-  "name": "C23 Solar",
-  "short_name": "C23 Solar",
+  "name": "One Energy North West",
+  "short_name": "One Energy NW",
   "description": "Solar panels and battery storage: savings calculator and free quotes.",
   "id": "./",
   "start_url": "./?source=app",
   "scope": "./",
   "display": "standalone",
   "orientation": "portrait-primary",
-  "background_color": "#181818",
-  "theme_color": "#181818",
+  "background_color": "#ffffff",
+  "theme_color": "#ffffff",
   "lang": "en-GB",
   "categories": ["business", "utilities"],
   "icons": [
