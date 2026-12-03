@@ -142,7 +142,7 @@
     const subject = `Free quote request — ${name}, ${v.postcode.toUpperCase()}`;
     const fields = {
       'Name': name, 'Phone': v.phone, 'Email': v.email, 'Postcode': v.postcode.toUpperCase(),
-      'Owns the property': v.owner, 'Property type': v.property, 'Sent from': location.pathname,
+      'Owns the property': v.owner, 'Property type': v.property, 'Sent from': location.hostname + location.pathname,
     };
     const body = Object.entries(fields).map(([k, x]) => `${k}: ${x}`).join('\n');
 
