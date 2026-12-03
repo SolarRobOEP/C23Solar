@@ -28,3 +28,7 @@ The earlier scroll-driven "day of sunlight" design is in the git history.
 
 The live site is served by GitHub Pages from the `gh-pages` branch at www.c23solar.co.uk (set by the `CNAME` file; DNS is at GoDaddy: four A records for `@` to GitHub's Pages addresses and a `www` CNAME to `solarroboep.github.io`). Copy `CNAME` into every `gh-pages` publish or the custom domain is dropped. After changing any CSS or JS, bump `VERSION` in `sw.js` so installed copies pick up the change.
 
+
+## Status
+
+Since 4 December 2026 www.c23solar.co.uk redirects to www.oneenergynorthwest.co.uk (redirect pages live on `gh-pages`). This branch keeps the C23 Solar site source in case it is needed again; the active site is the SolarRobOEP/OneEnergyNW repository.
